@@ -12,29 +12,33 @@
 class Solution {
 public:
     ListNode* reverseBetween(ListNode* head, int left, int right) {
-        if (head == NULL || left == right)
+        if (head == NULL || left == right) {
             return head;
-
-        ListNode dummy(0);
-        dummy.next = head;
-
-        ListNode* prev = &dummy;
-
-        // Move to the node before left
-        for (int i = 1; i < left; i++) {
-            prev = prev->next;
         }
-
-        ListNode* curr = prev->next;
-
-        // Reverse the required portion
-        for (int i = 0; i < right - left; i++) {
-            ListNode* nextNode = curr->next;
-            curr->next = nextNode->next;
-            nextNode->next = prev->next;
-            prev->next = nextNode;
+        ListNode* t = head;
+        ListNode* before = NULL;
+        int pos = 1;
+        while (pos < left) {
+            before = t;
+            t = t->next;
+            pos++;
         }
-
-        return dummy.next;
+        ListNode* curr = t;
+        ListNode* prev = NULL;
+        int times = right - left + 1;
+        while (times--) {
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
+        }
+        t->next = curr;
+        if (before != NULL) {
+            before->next = prev;
+        }
+        else {
+            head = prev;
+        }
+        return head;
     }
 };
